@@ -2,46 +2,28 @@ class Solution {
 public:
     int minFallingPathSum(vector<vector<int>>& matrix) {
         int n = matrix.size();
-        int minimum = INT_MAX;
-
-        vector<vector<int>> memo(n, vector<int>(n, INT_MAX));
-
-        for (int j = 0; j < n; j++) {
-            minimum = min(minimum, dfs(0, j, matrix, memo, n));
+        int m = matrix[0].size();
+        vector<vector<int>> dp(n,vector<int>(n,INT_MAX));
+        // The last row supplies every recursive base state.
+        for (int col = 0; col < n; col++) {
+            dp[n - 1][col] = matrix[n - 1][col];
         }
-
-        return minimum;
-    }
-
-    int dfs(int i, int j, vector<vector<int>>& matrix,
-            vector<vector<int>>& memo, int n) {
-
-        int count = INT_MAX;
-
-        // Boundary check
-        if (i < 0 || i >= n || j < 0 || j >= n)
-            return INT_MAX;
-
-        // Last row reached
-        if (i == n-1)
-            return matrix[i][j];
-
-        // Memoization check
-        if (memo[i][j] != INT_MAX)
-            return memo[i][j];
-
-        int row[] = {1, 1, 1};
-        int col[] = {-1, 0, 1};
-
-        for (int k = 0; k < 3; k++) {
-            int dr = i + row[k];
-            int dc = j + col[k];
-
-            count = min(count, dfs(dr, dc, matrix, memo, n));
+        for(int i = n-1;i>0;i--){
+            for(int j = m-1;j>=0;j--){
+                dp[i-1][j] = min(dp[i-1][j],dp[i][j]+matrix[i-1][j] );
+                if(j-1>=0){
+                    dp[i-1][j-1] = min(dp[i-1][j-1] , dp[i][j]+matrix[i-1][j-1]);
+                }
+                if(j+1<n){
+                    dp[i-1][j+1] = min(dp[i-1][j+1],dp[i][j]+matrix[i-1][j+1]);
+                }
+            }
         }
+        int answer = INT_MAX;
+        for(int i =0;i<n;i++){
+            answer = min(answer,dp[0][i]);
+        }
+        return answer;
 
-        memo[i][j] = matrix[i][j] + count;
-
-        return memo[i][j];
     }
 };
