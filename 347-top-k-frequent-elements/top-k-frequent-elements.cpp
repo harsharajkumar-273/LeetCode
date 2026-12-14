@@ -1,20 +1,32 @@
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        std::unordered_map<int,int>map;
-        for(int num:nums){
-            map[num]++;
+        unordered_map<int, int> map;
+        vector<int> result;
+        vector<pair<int, int>> freq;
+
+        // Step 1: Count frequencies
+        for (int i = 0; i < nums.size(); i++) {
+            map[nums[i]]++;
         }
-        vector<vector<int>> arr;
-        for(const auto& p:map){
-            arr.push_back({p.second,p.first});
+
+        // Step 2: Transfer pairs into the vector
+        for (auto& entry : map) {
+            freq.push_back({entry.first, entry.second});
         }
-        std::sort(arr.begin(),arr.end());
-        vector<int> array;
-        for(int i = arr.size()-1;k>=1;i--){
-            array.push_back(arr[i][1]);
-            k--;
+
+        // Step 3: Sort by frequency in descending order
+        sort(freq.begin(), freq.end(),
+            [](const pair<int, int>& a, const pair<int, int>& b) {
+                return a.second > b.second;
+            }
+        );
+
+        // Step 4: Extract the top k elements
+        for (int i = 0; i < k; i++) {
+            result.push_back(freq[i].first);
         }
-        return array;
+
+        return result;
     }
 };
