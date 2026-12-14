@@ -1,33 +1,23 @@
 class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
-        unordered_set<int> Set;
-
-        // Put every number into the set
-        for (int num : nums) {
-            Set.insert(num);
+        unordered_set<int> set;
+        for(int num:nums){
+            set.insert(num);
         }
-
-        int longest = 0;
-
-        for (int num : Set) {
-
-            // num is the START of a sequence
-            if (!Set.contains(num - 1)) {
-
+        int maxcount =0;
+        for(int num:set){
+            if(!set.contains(num-1)){
+                int count =1;
                 int current = num;
-                int count = 1;
-
-                // Keep extending the sequence
-                while (Set.contains(current + 1)) {
+                while(set.contains(current+1)){
                     current++;
-                    count++;
+                    count ++;
                 }
-
-                longest = max(longest, count);
+                maxcount = max(count,maxcount);
             }
         }
+        return maxcount;
 
-        return longest;
     }
 };
