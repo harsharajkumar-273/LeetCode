@@ -1,23 +1,28 @@
 class Solution {
 public:
     bool checkInclusion(string s1, string s2) {
+        unordered_map<char, int> window;
+        unordered_map<char, int> need;
         int n = s1.size();
         int m = s2.size();
-        if(n>m)return false ;
-        vector<int>freq1(26,0);
-        vector<int>freq2(26,0);
+         if (n > m) return false;
 
-        for(int i =0;i<n;i++){
-            freq1[s1[i]-'a']++;
+        for (int i = 0; i < n; i++) {
+            window[s1[i]]++;
+            need[s2[i]]++;
         }
-        for(int j =0;j<m;j++){
-            freq2[s2[j]-'a']++;
-            if(j>=n){
-                freq2[s2[j-n]-'a']--;
+        if(need == window) return true ;
+    
+        for(int j =n;j<m;j++){
+            int left = j - n;
+            need[s2[j]]++;
+            need[s2[left]]--;
+            if (need[s2[left]] == 0) {
+                need.erase(s2[left]);
             }
-            if(freq1 == freq2)return true ;
-
+            if(need == window) return true ;
         }
-        return false ;
+
+        return false;
     }
 };
